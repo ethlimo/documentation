@@ -40,6 +40,8 @@ await ensRegistry.setSubnodeRecord(
 );
 ```
 
+> **ENSv1 only.** In ENSv2, subnames are created in the parent name's own registry. Subnames from ENSv1 that weren't emancipated don't migrate: create them again after the parent has migrated. See [ENSv2](ensv2.md).
+
 ## Cross-Chain Interoperability Protocol (CCIP)
 
 CCIP enables ENS domains to resolve across different blockchains and networks, making it possible to create truly decentralized and cross-chain dWebsites.

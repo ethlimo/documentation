@@ -15,3 +15,4 @@ redirects:
   ipfs-pinning-providers/undefined/pinme: ipfs-pinning-providers/pinme.md
   ipfs-pinning-providers/undefined/pinme-ipfs-pinning: ipfs-pinning-providers/pinme-ipfs-pinning.md
   dns-over-https/doh: introduction/what-is-eth.limo/gateway-basics/dns-over-https.md
+  advanced/arweave-arns: advanced/arweave.md

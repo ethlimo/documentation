@@ -368,5 +368,5 @@ const url = await ens.getText('mydomain.eth', 'url');
 With a solid understanding of record types, explore:
 
 - [Alternatives to IPFS](alternatives-to-ipfs.md) - Other storage solutions
-- [Arweave and ArNS](arweave-arns.md) - Permanent storage and naming
+- [Arweave](arweave.md) - Permanent storage
 - [ENS Subdomains and CCIP](ens-subdomains-ccip.md) - Advanced subdomain management

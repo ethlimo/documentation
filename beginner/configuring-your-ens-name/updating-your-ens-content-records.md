@@ -31,7 +31,7 @@ The content hash field accepts any supported storage protocol — enter your ide
 | -------- | ------ | ------------------- |
 | IPFS | `ipfs://bafy...` | [Uploading to IPFS](../../beginner/how-to-use-ipfs-ipns/uploading-to-ipfs/README.md) |
 | IPNS | `ipns://k51...` | [How to Publish to IPNS](../../ipns-publishing/how-to-publish-to-ipns.md) |
-| Arweave / ArNS | `ar://<transaction-id>` | [Arweave and ArNS](../../advanced/arweave-arns.md) |
+| Arweave | `ar://<transaction-id>` | [Arweave](../../advanced/arweave.md) |
 | Swarm | `bzz://<64-hex-reference>` | [Hosting on Swarm](../../swarm/hosting-on-swarm.md) |
 | TON Sites | `adnl://<adnl-address>` | [TON Sites](../../ton/ton-sites.md) |
 | TON Storage | `tonstorage://<64-hex-bag-id>` | [TON Storage Bags](../../ton/ton-sites.md#ton-storage-bags) |

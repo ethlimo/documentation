@@ -19,7 +19,7 @@ This section covers advanced concepts and techniques for building sophisticated 
 - [Registry vs Resolver](registry-vs-resolver.md) - Understanding ENS architecture components
 - [Record Types](record-types.md) - Contenthash, TXT records, and multiformats
 - [Alternatives to IPFS](alternatives-to-ipfs.md) - Other decentralized storage solutions
-- [Arweave and ArNS](arweave-arns.md) - Permanent storage and naming system
+- [Arweave](arweave.md) - Permanent storage
 - [On-Chain Data URLs and ENS Hooks](onchain-data-urls.md) - Serving content directly from smart contracts (EIP-8121)
 
 ## Prerequisites

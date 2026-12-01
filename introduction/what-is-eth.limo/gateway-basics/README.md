@@ -9,7 +9,7 @@ eth.limo operates a wildcard DNS record (`*.eth.limo`) that captures requests fo
 
 1. Extracts the ENS name from the hostname (`ens.eth.limo` → `ens.eth`).
 2. Looks up the name's resolver and reads its `contenthash` record from Ethereum (including CCIP-read for off-chain resolvers).
-3. Decodes the record and fetches the content from the corresponding storage network — IPFS/IPNS, Arweave/ArNS, Swarm, or directly from chain for data URLs.
+3. Decodes the record and fetches the content from the corresponding storage network — IPFS/IPNS, Arweave, Swarm, or directly from chain for data URLs.
 4. Serves the content over HTTPS with security headers and per-site origin isolation applied.
 
 ### URL Format
@@ -69,4 +69,4 @@ If you require custom HTTP response headers to support features such as [SharedA
 
 ### Supported Storage Protocols
 
-Currently, we support IPFS, IPNS, Arweave, ARNS (Arweave Name System), Swarm, [TON Sites](../../../ton/ton-sites.md), [TON Storage](../../../ton/ton-sites.md#ton-storage-bags), and fully on-chain content via [Data URLs & ENS hooks (EIP-8121)](../../../advanced/onchain-data-urls.md).
+Currently, we support IPFS, IPNS, Arweave, Swarm, [TON Sites](../../../ton/ton-sites.md), [TON Storage](../../../ton/ton-sites.md#ton-storage-bags), and fully on-chain content via [Data URLs & ENS hooks (EIP-8121)](../../../advanced/onchain-data-urls.md).

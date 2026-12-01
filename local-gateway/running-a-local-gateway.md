@@ -15,7 +15,7 @@ All source code, compose manifests, and configuration for the local gateway live
 | ✅ ENS resolution | Resolve ENS domains to dWeb content |
 | ✅ IPFS & IPNS | Full IPFS gateway |
 | ✅ Swarm | Full Swarm gateway |
-| ✅ Arweave & ArNS | Full Arweave gateway |
+| ✅ Arweave | Full Arweave gateway |
 | ✅ TON Sites | ADNL (`adnl://`) resolution — requires enabling the proxy container |
 | ✅ On-chain Data URLs | EIP-8121 hook resolution — content served directly from smart contracts |
 | ✅ ENS enabled DNS-over-HTTPS (DoH) resolver | Extend ENS resolution to other applications |
@@ -120,9 +120,9 @@ A full-featured IPFS gateway ([rainbow](https://github.com/ipfs/rainbow)) is inc
 | `https://{ipns_record}.ipns.localhost` | IPNS record |
 | `https://ens-eth.ipns.localhost` | ENS domain resolving to IPFS content (domain labels must be flattened: `ens-eth`, not `ens.eth`) |
 
-### Arweave & ArNS
+### Arweave
 
-An Arweave light-client gateway ([wayfinder-router](https://github.com/vilenarios/wayfinder-router)) is included, with support for Arweave transactions and ArNS records:
+An Arweave light-client gateway ([wayfinder-router](https://github.com/vilenarios/wayfinder-router)) is included, with support for Arweave transactions:
 
 | Example | Description |
 | ------- | ----------- |
@@ -161,7 +161,7 @@ The stack is defined in a single `docker-compose.yml` and consists of:
 | `dweb-proxy-api` | ENS/GNS resolution, DoH API, content hash decoding |
 | `redis` | Resolution cache |
 | `rainbow` | IPFS/IPNS gateway |
-| `wayfinder` | Arweave/ArNS gateway |
+| `wayfinder` | Arweave gateway |
 | `bee` | Swarm gateway |
 | `wildcard-dns` (dnsmasq) | Wildcard DNS inside the container network |
 

@@ -32,7 +32,7 @@ If the `Answer` contains the content hash you expect, resolution is working and 
 
 **How to fix it:**
 
-1. Upload your website to a supported storage network — see [Uploading to IPFS](beginner/how-to-use-ipfs-ipns/uploading-to-ipfs/README.md), [Hosting on Swarm](swarm/hosting-on-swarm.md), or [Arweave and ArNS](advanced/arweave-arns.md).
+1. Upload your website to a supported storage network — see [Uploading to IPFS](beginner/how-to-use-ipfs-ipns/uploading-to-ipfs/README.md), [Hosting on Swarm](swarm/hosting-on-swarm.md), or [Arweave](advanced/arweave.md).
 2. Copy the resulting content identifier (e.g. an IPFS CID like `bafy...`).
 3. Open [app.ens.domains](https://app.ens.domains/), connect the wallet that manages the name, and select it.
 4. Under **Records**, edit **Content Hash** and enter the identifier with its protocol prefix, e.g. `ipfs://bafy...`.
@@ -50,7 +50,7 @@ Full walkthrough: [Updating Your ENS Content Records](beginner/configuring-your-
 2. Verify the value uses a supported protocol prefix:
    * `ipfs://` — IPFS CID
    * `ipns://` — IPNS record
-   * `ar://` — Arweave transaction / ArNS name
+   * `ar://` — Arweave transaction
    * `bzz://` — Swarm reference
    * `adnl://` — TON Site address
    * `tonstorage://` — TON Storage BagID
@@ -76,7 +76,7 @@ Check which network the name lives on. The gateway performs initial resolution o
 
 ## My record is correct but I still see old content
 
-Resolution results are cached (the DoH `ttl` field shows 300 seconds). After updating a content hash, allow a few minutes for the change to propagate. IPNS and ArNS updates additionally depend on their own networks' propagation.
+Resolution results are cached (the DoH `ttl` field shows 300 seconds). After updating a content hash, allow a few minutes for the change to propagate. IPNS updates additionally depend on IPNS network propagation.
 
 ## My CID looks different after saving
 

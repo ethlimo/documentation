@@ -415,7 +415,7 @@ async function setMultiProtocolContent(domain, contentRefs) {
 
 With knowledge of storage alternatives, explore:
 
-- [Arweave and ArNS](arweave-arns.md) - Deep dive into permanent storage
+- [Arweave](arweave.md) - Deep dive into permanent storage
 - [On-Chain Data URLs and ENS Hooks](onchain-data-urls.md) - Serving content directly from smart contracts
 - [ENS Subdomains and CCIP](ens-subdomains-ccip.md) - Advanced ENS features
 - [Record Types](record-types.md) - Understanding ENS record systems

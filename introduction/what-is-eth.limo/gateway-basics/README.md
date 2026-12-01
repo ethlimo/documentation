@@ -1,7 +1,7 @@
 # Gateway Basics
 
 ### Requirements
-To use the eth.limo gateway, you need to have an ENS domain with a valid resolver and a supported `contenthash` record. Wildcard resolvers conforming to the [ENSIP-10](https://docs.ens.domains/ensip/10/) standard are supported. Just append `.limo` to the end of any `.eth` or `.gno` domain to serve your dWebsite content.
+To use the eth.limo gateway, you need to have an ENS domain with a valid resolver and a supported `contenthash` record. Wildcard resolvers conforming to the [ENSIP-10](https://docs.ens.domains/ensip/10/) standard are supported, and both [ENSv2](../../../advanced/ensv2.md) names and ENSv1 names that haven't migrated yet resolve. Just append `.limo` to the end of any `.eth` or `.gno` domain to serve your dWebsite content.
 
 ### How Resolution Works
 

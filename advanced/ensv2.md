@@ -1,35 +1,26 @@
 # ENSv2
 
-_Status note (August 2026): reflects the February 2026 announcement ["ENS: Staying on Ethereum"](https://ens.domains/blog/post/ens-staying-on-ethereum). This page tracks what dWebsite operators should know as ENSv2 approaches launch._
+_Status note (December 2026): ENSv2 is live on Ethereum Mainnet. This page follows the official [ENSv2 documentation](https://docs.ens.domains/ensv2/overview). ENSv2 is deployed only on Ethereum L1; the previously planned Namechain L2 was dropped in [February 2026](https://ens.domains/blog/post/ens-staying-on-ethereum)._
 
-ENSv2 is a redesign of the ENS protocol built around a new hierarchical registry architecture. In February 2026, ENS Labs announced that ENSv2 will deploy **exclusively on Ethereum Layer 1** — development of Namechain, the previously planned purpose-built Layer 2, has been halted.
+ENSv2 is a set of upgraded ENS smart contracts that ENS describes as "more scalable, modular and future-proof." eth.limo resolves ENSv2 names, as well as ENSv1 names that haven't migrated yet.
 
-### Why ENS is staying on Ethereum
+### What changed
 
-The original ENSv2 plan assumed L1 costs would keep pricing out everyday name operations. Ethereum's scaling progress overtook that assumption — as the announcement puts it, "Ethereum L1 is scaling, and it's scaling faster than almost anyone predicted two years ago":
+* **Hierarchical registries.** ENSv1 kept every name in one flat registry. In ENSv2 each name can have its own registry, linked to its parent ([Registry Hierarchy](https://docs.ens.domains/ensv2/registry-hierarchy)). A subname with no resolver of its own uses the resolver of its closest ancestor. If a parent name expires, its subnames stop resolving.
+* **Universal Resolver V2** is "the primary public entry point for ENS name resolution" ([Universal Resolver V2](https://docs.ens.domains/ensv2/universal-resolver-v2)).
+* **The Name Wrapper is built in.** Fuses become roles in a new permission system ([Enhanced Access Control](https://docs.ens.domains/ensv2/enhanced-access-control)).
+* **The grace period is shorter:** 28 days, down from 90 in ENSv1.
+* **The resolver interface is unchanged.** `contenthash` records and their encodings ([Record Types](record-types.md)) work as before. CCIP-Read ([ERC-3668](https://eips.ethereum.org/EIPS/eip-3668)) still works for off-chain and L2 resolvers (see [ENS Subdomains and CCIP](ens-subdomains-ccip.md)).
 
-* ENS registration gas costs dropped ~99% year-over-year, from roughly $5 to under 5 cents.
-* Ethereum's gas limit rose from 30M to 60M in 2025, with 200M targeted for 2026.
-* Subsidizing *all* 2025 ENS transactions on L1 would have cost around $10,000 — far less than operating a dedicated L2.
+### Existing names and migration
 
-The Namechain engineering work isn't discarded: its designs feed into ENSv2's interoperability with existing L2s and cross-chain user experience.
-
-### What ENSv2 still delivers
-
-* **New registry architecture** with flexible ownership models (hierarchical, per-name registries)
-* **Simplified registration** — single-step enrollment, with purchases payable in stablecoins from any chain
-* **New apps** — the ENS App and ENS Explorer are in public alpha
-* **Multi-chain resolution** for 60+ blockchains, including Bitcoin and Solana
-
-Dropping the cross-chain migration also removes a large source of complexity, improving stability and operational reliability.
-
-### What it means for dWebsites
-
-* **Resolution stays on L1 and stays simple.** Gateways like eth.limo continue reading names directly from Ethereum — no new cross-chain hop is introduced. CCIP-read ([ERC-3668](https://eips.ethereum.org/EIPS/eip-3668)) remains what it is today: the mechanism for names that opt into off-chain or L2 resolvers (see [ENS Subdomains and CCIP](ens-subdomains-ccip.md)). Your `name.eth.limo` URL does not change.
-* **Content hash records carry over.** The `contenthash` record type and its protocol encodings ([Record Types](record-types.md)) are unchanged.
-* **Cheap management is already here.** The L1 fee collapse that made Namechain unnecessary also means registrations, renewals, and content hash updates now cost cents — and ENS Labs has floated L1 gas subsidies for `.eth` holders once ENSv2 launches.
-* **Ecosystem tooling targets ENSv2.** For example, the [ens-hooks](https://github.com/ethlimo/ens-hooks) publishing flow for [on-chain data URLs](onchain-data-urls.md) references ENSv2 names.
+* **Premigration is automatic.** Every ENSv1 `.eth` name was reserved in the ENSv2 registry without any action from its owner. Names you haven't migrated keep resolving through ENSv1, so your `name.eth.limo` site keeps working.
+* **You can no longer register or renew in ENSv1.** Renew through the [ENS app](https://app.ens.domains/), which renews reserved names on your behalf.
+* **⚠️ Migrating clears your records.** ENS's [migration guide](https://docs.ens.domains/ensv2/migration) says that for most names "the v1 resolver is cleared during migration." Before you migrate, write down your `contenthash`. Set it again right after migrating, or your dWebsite will stop loading.
+* **Subnames migrate separately.** Only `.eth` second-level names and emancipated subnames migrate. Other subnames (for example `blog.mydomain.eth`) must be created again in ENSv2 after the parent has migrated.
 
 ### What you need to do
 
-Nothing, currently. Existing names, resolvers, and content hash records continue to work, and eth.limo will track protocol changes on the gateway side. Follow [ENS Labs' blog](https://blog.ens.domains/) for launch timelines.
+* **Not migrating yet:** nothing. Your name and dWebsite keep working.
+* **Migrating:** back up your `contenthash` first and set it again afterwards. If you use subnames, create them again in ENSv2.
+* Contract addresses are listed on the [Deployments](https://docs.ens.domains/learn/deployments) page.

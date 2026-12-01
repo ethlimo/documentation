@@ -2,6 +2,8 @@
 
 This guide explains the fundamental components of the Ethereum Name Service (ENS) architecture: the Registry and Resolver contracts, and how they work together to provide decentralized naming.
 
+> **ENSv2:** This page describes the ENSv1 registry: a single, flat contract. ENSv2 is live on Mainnet and replaces it with hierarchical, per-name registries, while the resolver interface below stays the same. See [ENSv2](ensv2.md) and the official [Registry Hierarchy](https://docs.ens.domains/ensv2/registry-hierarchy) docs.
+
 ## ENS Architecture Overview
 
 ENS consists of two main smart contract components:
@@ -55,22 +57,7 @@ struct Record {
 
 ### Registry Operations
 
-#### 1. Domain Registration
-
-```javascript
-// Register a new domain
-const ensRegistry = new ethers.Contract(ENS_REGISTRY_ADDRESS, ENS_ABI, signer);
-
-await ensRegistry.setSubnodeRecord(
-    ethers.constants.HashZero, // Root node
-    ethers.utils.keccak256(ethers.utils.toUtf8Bytes('mydomain')),
-    ownerAddress,
-    resolverAddress,
-    0 // TTL
-);
-```
-
-#### 2. Setting a Resolver
+#### 1. Setting a Resolver
 
 ```javascript
 // Set resolver for a domain
@@ -80,7 +67,7 @@ await ensRegistry.setResolver(
 );
 ```
 
-#### 3. Transferring Ownership
+#### 2. Transferring Ownership
 
 ```javascript
 // Transfer domain ownership
@@ -165,6 +152,8 @@ contract PublicResolver {
 
 ### Resolution Process
 
+> The steps below show a manual ENSv1 lookup. With ENSv2 live, resolve through the [Universal Resolver](https://docs.ens.domains/ensv2/universal-resolver-v2) or a library such as ethers or viem, which follow the registry hierarchy for you.
+
 1. **Name to Node**: Convert domain name to node hash
 2. **Registry Lookup**: Query registry for resolver address
 3. **Resolver Query**: Query resolver for specific data
@@ -201,11 +190,10 @@ async function resolveENS(domainName, recordType) {
 ### Example: Setting Up a dWebsite
 
 ```javascript
-// Current Public Resolver addresses (verify with ENS documentation)
+// Look up current resolver addresses (ENSv1 and ENSv2) at
+// https://docs.ens.domains/learn/deployments
 const PUBLIC_RESOLVER_ADDRESSES = {
-  mainnet: '0x4976fb03C32e5B8cfe2b6cCB31c09Ba78EBaBa41',
-  goerli: '0x4B1488B7a6B320d2D721406204aBc3eeAa9AD329',
-  sepolia: '0x8FADE66B79cC9f707aB26799354482EB93a5B7dD'
+  mainnet: '<PublicResolver address from the deployments page>'
 };
 
 // 1. Set resolver (Registry operation)

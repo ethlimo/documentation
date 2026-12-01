@@ -1,6 +1,6 @@
-# Arweave and ArNS: Permanent Storage and Decentralized Naming
+# Arweave: Permanent Storage for dWebsites
 
-This guide covers Arweave, a permanent decentralized storage solution, and ArNS (Arweave Name System), a decentralized naming system built on Arweave. Together, they provide a complete solution for permanent dWebsites and applications.
+This guide covers Arweave, a permanent decentralized storage network, and how to serve Arweave content from your ENS name through eth.limo.
 
 ## What is Arweave?
 
@@ -191,101 +191,7 @@ async function searchByTags(tags) {
 }
 ```
 
-## What is ArNS?
-
-ArNS (Arweave Name System) is a decentralized naming system built on Arweave that provides human-readable names for Arweave content. It's similar to ENS but specifically designed for Arweave's permanent storage model.
-
-### Key Features
-
-- **Human-Readable Names**: Map names to Arweave transaction IDs
-- **Permanent Records**: Names are stored permanently on Arweave
-- **Decentralized**: No central authority controls the naming system
-- **Cost-Effective**: One-time payment for permanent name registration
-
-## Setting Up ArNS
-
-### 1. Understanding ArNS Structure
-
-ArNS uses a hierarchical naming system:
-- **Root Domain**: `.ar` (Arweave's equivalent of `.eth`)
-- **Subdomains**: `mydomain.ar`, `blog.mydomain.ar`
-- **Records**: Point to Arweave transaction IDs
-
-### 2. Creating an ArNS Record
-
-```javascript
-// Create an ArNS record
-async function createArNSRecord(name, targetTransactionId, wallet) {
-    const record = {
-        name: name,
-        target: targetTransactionId,
-        timestamp: Date.now(),
-        version: '1.0'
-    };
-    
-    const transaction = await arweave.createTransaction({
-        data: JSON.stringify(record)
-    }, wallet);
-    
-    // Add ArNS-specific tags
-    transaction.addTag('App-Name', 'ArNS');
-    transaction.addTag('App-Version', '1.0');
-    transaction.addTag('Content-Type', 'application/json');
-    transaction.addTag('Name', name);
-    transaction.addTag('Target', targetTransactionId);
-    
-    await arweave.transactions.sign(transaction);
-    await arweave.transactions.post(transaction);
-    
-    return transaction.id;
-}
-
-// Example usage
-const websiteTransactionId = await uploadFile('./website/index.html', wallet);
-await createArNSRecord('mydomain.ar', websiteTransactionId, wallet);
-```
-
-### 3. Resolving ArNS Names
-
-```javascript
-// Resolve an ArNS name to its target
-async function resolveArNSName(name) {
-    const query = {
-        op: 'and',
-        expr1: {
-            op: 'equals',
-            expr1: 'App-Name',
-            expr2: 'ArNS'
-        },
-        expr2: {
-            op: 'equals',
-            expr1: 'Name',
-            expr2: name
-        }
-    };
-    
-    const results = await arweave.arql(query);
-    
-    if (results.length === 0) {
-        throw new Error(`ArNS name not found: ${name}`);
-    }
-    
-    // Get the latest record (most recent transaction)
-    const latestTransactionId = results[results.length - 1];
-    const recordData = await arweave.transactions.getData(latestTransactionId, {
-        decode: true
-    });
-    
-    const record = JSON.parse(recordData);
-    return record.target;
-}
-
-// Example usage
-const targetId = await resolveArNSName('mydomain.ar');
-const content = await downloadContent(targetId);
-```
-
-## Building a dWebsite with Arweave and ArNS
+## Building a dWebsite with Arweave
 
 ### 1. Complete Website Upload
 
@@ -328,9 +234,6 @@ class ArweaveWebsite {
         
         const manifestId = await this.uploadManifest(manifest);
         
-        // Create ArNS record
-        await this.createArNSRecord(domainName, manifestId);
-        
         return {
             manifestId,
             files: uploadResults
@@ -365,28 +268,6 @@ class ArweaveWebsite {
         
         transaction.addTag('Content-Type', 'application/json');
         transaction.addTag('App-Name', 'dWebsite-Manifest');
-        
-        await this.arweave.transactions.sign(transaction);
-        await this.arweave.transactions.post(transaction);
-        
-        return transaction.id;
-    }
-    
-    async createArNSRecord(name, targetId) {
-        const record = {
-            name: name,
-            target: targetId,
-            timestamp: Date.now()
-        };
-        
-        const transaction = await this.arweave.createTransaction({
-            data: JSON.stringify(record)
-        }, this.wallet);
-        
-        transaction.addTag('App-Name', 'ArNS');
-        transaction.addTag('Content-Type', 'application/json');
-        transaction.addTag('Name', name);
-        transaction.addTag('Target', targetId);
         
         await this.arweave.transactions.sign(transaction);
         await this.arweave.transactions.post(transaction);
@@ -441,13 +322,12 @@ async function deployWebsite(websitePath, domainName, walletPath) {
     
     const arweaveWebsite = new ArweaveWebsite(wallet);
     
-    console.log(`Deploying website to ${domainName}.ar...`);
+    console.log(`Deploying ${domainName} to Arweave...`);
     
     const result = await arweaveWebsite.uploadWebsite(websitePath, domainName);
     
     console.log('Deployment complete!');
     console.log(`Manifest: ${result.manifestId}`);
-    console.log(`Access your site at: https://${domainName}.ar`);
     
     return result;
 }
@@ -475,72 +355,6 @@ async function setArweaveInENS(ensDomain, arweaveTransactionId) {
     );
     
     await resolver.setContenthash(node, encoded);
-}
-
-// Example: Set both ArNS and ENS
-async function setDualNames(arweaveId, ensDomain) {
-    // Set ArNS record
-    await createArNSRecord('mydomain.ar', arweaveId, wallet);
-    
-    // Set ENS contenthash
-    await setArweaveInENS(ensDomain, arweaveId);
-    
-    console.log(`Content accessible via:`);
-    console.log(`- ArNS: https://mydomain.ar`);
-    console.log(`- ENS: https://${ensDomain}`);
-}
-```
-
-### 2. Multi-Protocol Resolution
-
-```javascript
-class MultiProtocolResolver {
-    constructor(arweave, ensResolver) {
-        this.arweave = arweave;
-        this.ensResolver = ensResolver;
-    }
-    
-    async resolveContent(domain) {
-        // Try ArNS first
-        try {
-            const arweaveId = await this.resolveArNS(domain);
-            return {
-                protocol: 'arweave',
-                id: arweaveId,
-                url: `https://arweave.net/${arweaveId}`
-            };
-        } catch (error) {
-            console.log('ArNS resolution failed, trying ENS...');
-        }
-        
-        // Try ENS
-        try {
-            const contenthash = await this.ensResolver.contenthash(domain);
-            const decoded = this.decodeContenthash(contenthash);
-            
-            if (decoded.system === 'arweave') {
-                return {
-                    protocol: 'arweave',
-                    id: decoded.content,
-                    url: `https://arweave.net/${decoded.content}`
-                };
-            }
-        } catch (error) {
-            console.log('ENS resolution failed');
-        }
-        
-        throw new Error(`Could not resolve ${domain}`);
-    }
-    
-    async resolveArNS(name) {
-        // ArNS resolution logic (as shown above)
-        return await resolveArNSName(name);
-    }
-    
-    decodeContenthash(encoded) {
-        // Contenthash decoding logic (as shown in Record Types guide)
-        // Implementation here...
-    }
 }
 ```
 
@@ -614,20 +428,14 @@ const cost = await calculateStorageCost(oneMB);
 - [Arweave CLI](https://github.com/ArweaveTeam/arweave-cli) - Command-line interface
 - [Arweave Gateway](https://arweave.net/) - Web gateway for Arweave content
 
-### ArNS Tools
-
-- [ArNS SDK](https://github.com/ArweaveTeam/arns-js) - JavaScript SDK for ArNS
-- [ArNS Gateway](https://arweave.net/) - Gateway supporting ArNS resolution
-
 ### Documentation
 
 - [Arweave Documentation](https://docs.arweave.org/)
-- [ArNS Specification](https://github.com/ArweaveTeam/arns)
 - [Arweave Whitepaper](https://arweave.org/whitepaper.pdf)
 
 ## Next Steps
 
-With Arweave and ArNS mastered, explore:
+With Arweave set up, explore:
 
 - [Alternatives to IPFS](alternatives-to-ipfs.md) - Other storage solutions
 - [ENS Subdomains and CCIP](ens-subdomains-ccip.md) - Advanced ENS features

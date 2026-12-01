@@ -74,7 +74,7 @@
 * [Registry vs Resolver](advanced/registry-vs-resolver.md)
 * [Record Types](advanced/record-types.md)
 * [Alternatives to IPFS](advanced/alternatives-to-ipfs.md)
-* [Arweave and ArNS](advanced/arweave-arns.md)
+* [Arweave](advanced/arweave.md)
 * [On-Chain Data URLs and ENS Hooks](advanced/onchain-data-urls.md)
 * [ENSv2](advanced/ensv2.md)
 

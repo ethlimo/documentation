@@ -27,7 +27,7 @@ The quickest option is an IPFS pinning service — upload your site folder and c
 
 * [PinMe](ipfs-pinning-providers/pinme.md) — one CLI command: `pinme upload ./dist`
 * [Pinata](ipfs-pinning-providers/pinata.md), [Filebase](ipfs-pinning-providers/filebase.md), or [4Everland](ipfs-pinning-providers/4everland.md) — web dashboards
-* Prefer permanence or Ethereum-native storage? [Arweave](advanced/arweave-arns.md) or [Swarm](swarm/hosting-on-swarm.md)
+* Prefer permanence or Ethereum-native storage? [Arweave](advanced/arweave.md) or [Swarm](swarm/hosting-on-swarm.md)
 
 📖 Why pinning matters: [What is IPFS Pinning?](ipfs/what-is-ipfs-pinning.md)
 

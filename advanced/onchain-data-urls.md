@@ -1,6 +1,6 @@
 # On-Chain Data URLs and ENS Hooks (EIP-8121)
 
-In addition to distributed storage networks like IPFS/IPNS, Arweave/ArNS, and Swarm, eth.limo supports a storage backend where your content lives **directly on the blockchain**: on-chain data URLs, published through [EIP-8121](https://ethereum-magicians.org/t/erc-8121-delegated-metadata-resolution-via-hooks/27424) hooks.
+In addition to distributed storage networks like IPFS/IPNS, Arweave, and Swarm, eth.limo supports a storage backend where your content lives **directly on the blockchain**: on-chain data URLs, published through [EIP-8121](https://ethereum-magicians.org/t/erc-8121-delegated-metadata-resolution-via-hooks/27424) hooks.
 
 Instead of pointing to a hash on a storage network, the ENS contenthash contains a **hook** — a fully self-describing smart contract call. When a compatible client (such as the eth.limo gateway) resolves the name, it executes that call and serves the returned data URL as the website content. No pinning services, no storage deals, no separate upload step — the chain itself is the storage layer.
 
@@ -36,7 +36,7 @@ The resolution flow is:
 | Availability | As available as the chain's RPC layer — no pinning or gc | Depends on pinning, endowment, or postage stamps |
 | Content size | Small artifacts only (~5KB is a practical target) | MBs to GBs |
 | Cost | Gas for contract storage (expensive per byte) | Cheap or free per byte |
-| Updates | Update contract state; contenthash can stay the same | New CID/transaction per revision (unless IPNS/ArNS) |
+| Updates | Update contract state; contenthash can stay the same | New CID/transaction per revision (unless IPNS) |
 | Trust model | Verifiable contract call; client-side trust lists | Content addressing (hash verifies bytes) |
 | Cross-chain | Yes — target any EIP-155 chain | N/A |
 

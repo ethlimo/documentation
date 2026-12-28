@@ -33,4 +33,12 @@ See our [PinMe guide](../../../ipfs-pinning-providers/pinme.md) for details.
 
 See our [Pinata guide](../../../ipfs-pinning-providers/pinata.md) for details, including SDK/API uploads and pinning existing CIDs.
 
+**Octopin** <a href="#octopin" id="octopin"></a>
+
+1. Go to [octopin.app](https://octopin.app/) and sign up or log in.
+2. Open **Upload**, switch to the **folder** tab and choose your site folder.
+3. Select **pin folder to ipfs**. The page shows the root CID when the upload finishes.
+
+See our [Octopin guide](../../../ipfs-pinning-providers/octopin.md) for details, including API uploads and pinning existing CIDs.
+
 ### &#x20;<a href="#set-up-a-domain" id="set-up-a-domain"></a>

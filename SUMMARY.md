@@ -44,6 +44,7 @@
 * [Pinata](ipfs-pinning-providers/pinata.md)
 * [PinMe](ipfs-pinning-providers/pinme.md)
   * [PinMe IPFS Pinning](ipfs-pinning-providers/pinme-ipfs-pinning.md)
+* [Octopin](ipfs-pinning-providers/octopin.md)
 
 ## IPNS Publishing
 * [How to Publish to IPNS](ipns-publishing/how-to-publish-to-ipns.md)
